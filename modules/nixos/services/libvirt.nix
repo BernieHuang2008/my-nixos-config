@@ -9,9 +9,21 @@ let
       <name>default</name>
       <forward mode='nat'/>
       <bridge name='virbr0' stp='on' delay='0'/>
+      <dns>
+        <host ip='192.168.122.1'>
+          <hostname>bh-laptop-1.local</hostname>
+          <hostname>bh-laptop-1.vm.local</hostname>
+          <hostname>bh-laptop-1.vm</hostname>
+        </host>
+        <host ip='192.168.122.10'>
+          <hostname>win11.vm.local</hostname>
+          <hostname>win11.vm</hostname>
+        </host>
+      </dns>
       <ip address='192.168.122.1' netmask='255.255.255.0'>
         <dhcp>
           <range start='192.168.122.2' end='192.168.122.254'/>
+          <host mac='52:54:00:b8:0d:a4' name='win11' ip='192.168.122.10'/>
         </dhcp>
       </ip>
     </network>
@@ -91,6 +103,8 @@ in
 {
   # 本机是 Intel CPU；若换到 AMD 机器请改为 kvm-amd。
   boot.kernelModules = [ "kvm-intel" ];
+
+  networking.hosts."192.168.122.10" = [ "win11.vm.local" "win11.vm" "win11" ];
 
   virtualisation.libvirtd = {
     enable = true;

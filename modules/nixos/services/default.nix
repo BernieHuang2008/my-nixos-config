@@ -6,6 +6,7 @@
     ./docker.nix
     ./kali.nix
     ./libvirt.nix
+    ./samba.nix
     ./clash.nix
     ./cf-warp.nix
     ./rclone-bh-svr-0.nix

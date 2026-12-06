@@ -80,7 +80,7 @@ let
   chain = "BH_SVR_0";
   postChain = "BH_SVR_0_POST";
   routeTable = 100;
-  rulePriority = 100;
+  rulePriority = 50;
 
   routeScript = pkgs.writeShellScript "bh-svr-0-route" ''
     set -eu
@@ -133,7 +133,7 @@ let
         fi
 
         # 规则只需存在一次；若被别人改过，先删掉同 IP 的旧规则再重建。
-        if ! $IP rule show | $GREP -q "to $FAKE_IP lookup $ROUTE_TABLE"; then
+        if ! $IP rule show | $GREP -q "^$RULE_PRIORITY:.*to $FAKE_IP lookup $ROUTE_TABLE"; then
           while $IP rule del to "$FAKE_IP/32" 2>/dev/null; do :; done
           $IP rule add to "$FAKE_IP/32" lookup "$ROUTE_TABLE" priority "$RULE_PRIORITY"
         fi
