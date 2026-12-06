@@ -14,6 +14,7 @@
       "docker"
       "wireshark"
       "libvirtd"
+      "dialout"
     ];
     description = "Bernie J. Huang";
     shell = pkgs.zsh;

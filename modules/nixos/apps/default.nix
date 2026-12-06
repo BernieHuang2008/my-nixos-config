@@ -9,6 +9,7 @@
     ./wechat.nix
     ./wemeet.nix
     ./wireshark.nix
+    ./platformio.nix
     ./packages.nix
   ];
 }
