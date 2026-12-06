@@ -26,4 +26,12 @@ in
   # VSCode：只收用户设置与代码片段
   xdg.configFile."Code/User/settings.json".source = link "config/Code/User/settings.json";
   xdg.configFile."Code/User/snippets".source      = link "config/Code/User/snippets";
+
+  # Clash Verge 全局扩展（Merge）：强制 IPv4；订阅更新不会覆盖。
+  xdg.dataFile."io.github.clash-verge-rev.clash-verge-rev/profiles/Merge.yaml".source =
+    link "config/clash-verge/Merge.yaml";
+
+  # Clash Verge 当前订阅的 Script：最后执行，能覆盖订阅里的 ipv6: true。
+  xdg.dataFile."io.github.clash-verge-rev.clash-verge-rev/profiles/suwBwe6dZcCr.js".source =
+    link "config/clash-verge/Script.js";
 }

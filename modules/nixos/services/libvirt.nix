@@ -53,7 +53,7 @@ let
         --vcpus "''${VM_VCPUS:-4}" \
         --cpu host-passthrough \
         --machine q35 \
-        --boot uefi,secure-boot=on \
+        --boot firmware=efi,firmware.feature0.name=secure-boot,firmware.feature0.enabled=yes \
         --features smm.state=on \
         --tpm default \
         --osinfo detect=on,name=win11 \
@@ -64,6 +64,27 @@ let
         --graphics spice \
         --video qxl \
         --autostart
+    '';
+  };
+
+  win11Open = pkgs.writeShellApplication {
+    name = "win11-vm-open";
+    runtimeInputs = [ pkgs.libvirt pkgs.virt-viewer ];
+    text = ''
+      vm_name="''${VM_NAME:-win11}"
+
+      if ! virsh --connect qemu:///system dominfo "$vm_name" >/dev/null 2>&1; then
+        echo "虚拟机 $vm_name 不存在，请先运行 win11-vm-create" >&2
+        exit 1
+      fi
+
+      state="$(virsh --connect qemu:///system domstate "$vm_name" 2>/dev/null)"
+      state="''${state//[[:space:]]/}"
+      if [ "$state" != "running" ]; then
+        virsh --connect qemu:///system start "$vm_name" >/dev/null
+      fi
+
+      exec virt-viewer --connect qemu:///system --wait "$vm_name"
     '';
   };
 in
@@ -86,6 +107,7 @@ in
   environment.systemPackages = [
     pkgs.virt-viewer
     win11Create
+    win11Open
   ];
 
   environment.etc."virtio-win.iso".source = virtioWinIso;

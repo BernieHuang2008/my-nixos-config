@@ -1,0 +1,9 @@
+# Clash Verge 全局扩展配置（Merge），会合并进所有订阅。
+# 本机没有可用的公网 IPv6，且代理节点不支持 IPv6 出站，
+# 因此强制 Clash 只解析/处理 IPv4；订阅更新不会覆盖这里的设置。
+profile:
+  store-selected: true
+
+ipv6: false
+dns:
+  ipv6: false

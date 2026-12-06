@@ -6,7 +6,7 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     XF86Mail { spawn "alacritty" "--class" "neomutt" "-e" "neomutt"; }
-    Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Super+Alt+L allow-inhibiting=false hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
     Super+Shift+V { spawn "alacritty" "--class" "clipse" "-o" "window.opacity=1.0" "-e" "clipse"; }
     Alt+Alt_R { spawn "phoenix-stt" "toggle"; }
@@ -32,14 +32,14 @@ binds {
     Mod+Q repeat=false { close-window; }
 
     // 焦点移动
-    Mod+Left  { focus-column-left; }
-    Mod+Down  { focus-window-down; }
-    Mod+Up    { focus-window-up; }
-    Mod+Right { focus-column-right; }
-    Mod+H     { focus-column-left; }
-    Mod+J     { focus-window-down; }
-    Mod+K     { focus-window-up; }
-    Mod+L     { focus-column-right; }
+    Mod+Left  allow-inhibiting=false { focus-column-left; }
+    Mod+Down  allow-inhibiting=false { focus-window-down; }
+    Mod+Up    allow-inhibiting=false { focus-window-up; }
+    Mod+Right allow-inhibiting=false { focus-column-right; }
+    Mod+H     allow-inhibiting=false { focus-column-left; }
+    Mod+J     allow-inhibiting=false { focus-window-down; }
+    Mod+K     allow-inhibiting=false { focus-window-up; }
+    Mod+L     allow-inhibiting=false { focus-column-right; }
 
     // 窗口移动
     Mod+Ctrl+Left  { move-column-left; }

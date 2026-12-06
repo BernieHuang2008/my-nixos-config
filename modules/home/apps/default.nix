@@ -11,5 +11,7 @@
     ./neomutt.nix
     ./mitmproxy.nix
     ./chroncal.nix
+    ./clash-verge.nix
+    ./win11.nix
   ];
 }
